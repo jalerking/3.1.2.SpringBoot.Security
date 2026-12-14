@@ -1,15 +1,54 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity3">
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Spring Security Example</title>
+    <meta charset="UTF-8">
+    <title>Админ панель</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .admin-menu { margin-top: 20px; padding: 20px; background-color: #f4f4f9; border-radius: 8px; }
+        .admin-menu h3 { margin-top: 0; }
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .btn:hover { background-color: #0056b3; }
+        .btn-danger { background-color: #dc3545; }
+        .btn-danger:hover { background-color: #c82333; }
+    </style>
 </head>
 <body>
-<h1>Admin, welcome spring boot security page!</h1>
-<form th:action="@{/logout}" method="post">
-    <input type="submit" value="Выйти"/>
+<h2>🛡️ Панель администратора</h2>
+
+<p>Добро пожаловать, <strong><span th:text="${user.username}">admin</span></strong>!</p>
+<p>Ваши роли:
+    <span th:each="role : ${user.roles}" th:text="${role.roleName} + ' '"></span>
+</p>
+
+
+<div class="admin-menu">
+    <h3>Управление пользователями:</h3>
+
+
+    <a th:href="@{/admin/users}" class="btn">📋 Просмотр всех пользователей</a>
+
+
+    <a th:href="@{/admin/users/new}" class="btn">➕ Добавить нового пользователя</a>
+</div>
+
+<br>
+
+<form th:action="@{/logout}" method="post" style="display: inline;">
+    <button type="submit" class="btn btn-danger">Выйти из системы</button>
 </form>
-<a th:href="@{/}">На главную</a>
 
-
+<br><br>
+<a th:href="@{/}">← На главную страницу сайта</a>
 </body>
 </html>

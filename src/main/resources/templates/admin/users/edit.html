@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование пользователя</title>
+</head>
+<body>
+<h1>Редактирование пользователя</h1>
+
+<form th:action="@{/admin/users/{id}(id=${user.id})}" th:object="${user}" method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <label>Логин:
+        <input type="text" th:field="*{username}">
+    </label>
+    <br>
+    <label>Новый пароль:
+
+        <input type="password" th:field="*{password}" placeholder="Оставьте пустым, чтобы не менять">
+    </label>
+    <br>
+
+    <div th:each="r : ${roles}">
+        <label>
+
+            <input type="checkbox" th:field="*{roles}" th:value="${r.id}"
+                   th:checked="${user.roles != null and user.roles.contains(r)}">
+            <span th:text="${r.roleName}">ROLE_USER</span>
+        </label>
+    </div>
+
+    <br>
+    <button type="submit">Сохранить</button>
+    <a th:href="@{/admin/users}">Отмена</a>
+</form>
+</body>
+</html>

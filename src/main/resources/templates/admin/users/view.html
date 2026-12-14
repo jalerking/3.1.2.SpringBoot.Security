@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Просмотр пользователя</title>
+</head>
+<body>
+<h1>Пользователь: <span th:text="${user.username}">user</span></h1>
+
+<h3>Роли:</h3>
+<ul>
+    <li th:each="r : ${user.roles}" th:text="${r.roleName}">ROLE_USER</li>
+</ul>
+
+<br>
+<a th:href="@{/admin/users}">К списку пользователей</a>
+</body>
+</html>
