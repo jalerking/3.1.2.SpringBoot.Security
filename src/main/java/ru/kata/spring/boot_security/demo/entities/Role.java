@@ -1,6 +1,5 @@
 package ru.kata.spring.boot_security.demo.entities;
 
-import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -28,10 +27,6 @@ public class Role implements GrantedAuthority {
     private String roleName;
 
     public Role() {
-    }
-
-    public Role(String roleName) {
-        this.roleName = roleName;
     }
 
     @Override

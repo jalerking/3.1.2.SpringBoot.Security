@@ -9,11 +9,6 @@ import ru.kata.spring.boot_security.demo.entities.User;
 @Controller
 public class MainController {
 
-    @GetMapping("/")
-    public String getIndex() {
-        return "index";
-    }
-
 
     @GetMapping("/user")
     public String getUser(@AuthenticationPrincipal User user, Model model) {

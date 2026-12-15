@@ -41,10 +41,10 @@ public class AdminUserController {
         adminUserService.save(user);
         return "redirect:/admin/users";
     }
-// //////////////
+
     @GetMapping("/{id}")
     public String getUser(@PathVariable Long id, Model model) {
-        model.addAttribute("user",  adminUserService.findById(id));
+        model.addAttribute("user", adminUserService.findById(id));
         return "admin/users/view";
     }
 
@@ -56,7 +56,6 @@ public class AdminUserController {
         return "admin/users/edit";
     }
 
-    // Обработка редактирования
     @PostMapping("/{id}")
     public String updateUser(@PathVariable Long id, @ModelAttribute("user") User user) {
         user.setId(id);
@@ -64,7 +63,6 @@ public class AdminUserController {
         return "redirect:/admin/users";
     }
 
-    // Удаление пользователя
     @PostMapping("/{id}/delete")
     public String deleteUser(@PathVariable Long id) {
         adminUserService.delete(id);
